@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Guía interactiva de la plática informativa del Diplomado 004-26 en Modelamiento y Estadística Multivariante con IA Generativa del IEFPI. Estructurada según el método de Ofertas de $100M de Alex Hormozi.">
+<meta name="author" content="Instituto en Educación y Formación Profesional Integral (IEFPI)">
+<title>Diplomado en Modelamiento y Estadística Multivariante con IA Generativa · IEFPI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --iefpi-navy: #0e1d4d;
+    --iefpi-navy-deep: #081535;
+    --iefpi-navy-mid: #1e3470;
+    --iefpi-blue: #2563eb;
+    --iefpi-blue-light: #dbeafe;
+    --iefpi-gold: #f5b400;
+    --iefpi-gold-light: #fef3c7;
+    --white: #ffffff;
+    --bg-soft: #f8fafc;
+    --bg-light: #f1f5f9;
+    --border-light: #e2e8f0;
+    --border-mid: #cbd5e1;
+    --text-primary: #0f172a;
+    --text-body: #334155;
+    --text-muted: #475569;
+    --text-on-navy: #f8fafc;
+    --text-muted-on-navy: #cbd5e1;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --radius-sm: 8px;
+    --radius: 14px;
+    --radius-lg: 22px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.08);
+    --shadow-xl: 0 24px 48px rgba(15, 23, 42, 0.12);
+    --focus-ring: 0 0 0 3px rgba(245, 180, 0, 0.55), 0 0 0 5px rgba(14, 29, 77, 0.4);
+    --t-fast: 150ms ease;
+    --t-base: 250ms ease;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--text-body);
+    background-color: var(--white);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    color: var(--text-primary);
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  p { margin: 0; }
+  a {
+    color: var(--iefpi-blue);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
+    transition: color var(--t-fast);
+  }
+  a:hover { color: var(--iefpi-navy); }
+  a:focus-visible, button:focus-visible, [role="button"]:focus-visible,
+  [role="tab"]:focus-visible, summary:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+    border-radius: 4px;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+  .skip-link {
+    position: absolute; top: -100px; left: 16px;
+    background: var(--iefpi-gold); color: var(--iefpi-navy);
+    padding: 12px 20px; border-radius: 8px; font-weight: 700;
+    z-index: 9999; transition: top var(--t-fast); text-decoration: none;
+  }
+  .skip-link:focus { top: 16px; color: var(--iefpi-navy); }
+  .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  @media (min-width: 768px) { .container { padding: 0 40px; } }
+  .container-narrow { max-width: 880px; }
+  section { padding: 64px 0; }
+  @media (min-width: 768px) { section { padding: 88px 0; } }
+  .section-soft { background: var(--bg-soft); }
+  .section-navy { background: var(--iefpi-navy); color: var(--text-on-navy); }
+  .section-navy h1, .section-navy h2, .section-navy h3, .section-navy h4 { color: var(--white); }
+  .section-gold-soft { background: var(--iefpi-gold-light); }
+
+  /* Scroll progress */
+  .scroll-progress-track {
+    position: fixed; top: 0; left: 0; right: 0; height: 4px;
+    background: transparent; z-index: 200;
+  }
+  .scroll-progress { height: 100%; width: 0; background: var(--iefpi-gold); transition: width 100ms linear; }
+
+  /* Header */
+  .site-header {
+    position: sticky; top: 0; z-index: 100; background: var(--white);
+    border-bottom: 1px solid var(--border-light); box-shadow: var(--shadow-sm);
+  }
+  .nav-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; padding: 14px 24px; max-width: 1200px; margin: 0 auto; min-height: 64px;
+  }
+  @media (min-width: 768px) { .nav-bar { padding: 16px 40px; min-height: 76px; } }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--iefpi-navy); flex: 1 1 auto; min-width: 0; }
+  .brand:hover { color: var(--iefpi-navy); }
+  .brand-logo { width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0; }
+  @media (min-width: 768px) { .brand-logo { width: 52px; height: 52px; } }
+  .brand-text { line-height: 1.2; min-width: 0; }
+  .brand-text strong {
+    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.05rem;
+    font-weight: 800; color: var(--iefpi-navy); display: block; letter-spacing: 0.01em;
+  }
+  .brand-text span { font-size: 0.72rem; color: var(--text-muted); display: block; line-height: 1.3; margin-top: 2px; }
+  @media (max-width: 480px) { .brand-text span { display: none; } }
+  @media (min-width: 768px) { .brand-text strong { font-size: 1.15rem; } .brand-text span { font-size: 0.78rem; } }
+  .header-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .header-cta {
+    display: none; align-items: center; background: var(--iefpi-gold);
+    color: var(--iefpi-navy); text-decoration: none;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.9rem;
+    padding: 10px 20px; border-radius: 999px; transition: all var(--t-fast);
+    min-height: 44px; line-height: 1; white-space: nowrap;
+  }
+  .header-cta:hover { background: #e6a800; color: var(--iefpi-navy); transform: translateY(-1px); box-shadow: var(--shadow); }
+  @media (min-width: 640px) { .header-cta { display: inline-flex; } }
+  .menu-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; background: transparent; border: 1px solid var(--border-mid);
+    border-radius: 8px; cursor: pointer; color: var(--iefpi-navy); flex-shrink: 0; transition: all var(--t-fast);
+  }
+  .menu-toggle:hover { background: var(--bg-light); border-color: var(--iefpi-navy); }
+  .menu-toggle svg { width: 24px; height: 24px; }
+  .mobile-menu {
+    position: fixed; inset: 64px 0 0 0; background: var(--white); z-index: 99;
+    padding: 24px; overflow-y: auto; transform: translateY(-110%);
+    transition: transform 280ms ease; border-top: 1px solid var(--border-light);
+  }
+  @media (min-width: 768px) { .mobile-menu { inset: 76px 0 0 0; } }
+  @media (min-width: 1024px) {
+    .mobile-menu {
+      inset: 76px 0 auto auto; width: 340px; max-width: 90vw; margin: 8px;
+      border: 1px solid var(--border-light); border-radius: var(--radius);
+      max-height: calc(100vh - 100px); transform: translateY(-20px); opacity: 0; pointer-events: none;
+      box-shadow: var(--shadow-lg);
+    }
+    .mobile-menu.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  }
+  .mobile-menu.open { transform: translateY(0); }
+  .mobile-menu ul { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+  .mobile-menu a {
+    display: block; padding: 12px 16px; color: var(--text-primary); text-decoration: none;
+    font-weight: 500; border-radius: 10px; font-size: 1rem; min-height: 44px;
+  }
+  .mobile-menu a:hover { background: var(--bg-light); }
+  .mobile-menu .menu-section-label {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--text-muted); font-weight: 700; padding: 14px 16px 6px; margin-top: 4px;
+  }
+  .mobile-menu .nav-cta-mobile {
+    margin-top: 16px; justify-content: center; background: var(--iefpi-gold);
+    color: var(--iefpi-navy) !important; font-weight: 700 !important; text-align: center;
+    border-radius: 999px !important;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--iefpi-navy) 0%, var(--iefpi-navy-deep) 100%);
+    color: var(--text-on-navy); padding: 56px 0 64px; position: relative; overflow: hidden;
+  }
+  @media (min-width: 768px) { .hero { padding: 88px 0 96px; } }
+  .hero::before {
+    content: ""; position: absolute; top: -150px; right: -150px; width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(245, 180, 0, 0.12) 0%, transparent 70%); pointer-events: none;
+  }
+  .hero::after {
+    content: ""; position: absolute; bottom: -200px; left: -100px; width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.18) 0%, transparent 70%); pointer-events: none;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1fr; gap: 48px; align-items: center; position: relative; z-index: 1; }
+  @media (min-width: 1024px) { .hero-grid { grid-template-columns: 1.25fr 1fr; gap: 56px; } }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; background: rgba(245, 180, 0, 0.18);
+    color: var(--iefpi-gold); border: 1px solid rgba(245, 180, 0, 0.4); padding: 8px 16px;
+    border-radius: 999px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; margin-bottom: 20px;
+  }
+  .hero h1 { color: var(--white); font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.1; margin-bottom: 20px; letter-spacing: -0.02em; }
+  .hero h1 em { font-style: normal; color: var(--iefpi-gold); }
+  .hero-lead { font-size: clamp(1rem, 1.8vw, 1.18rem); color: var(--text-muted-on-navy); margin-bottom: 28px; max-width: 580px; line-height: 1.6; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+  .hero-meta-item {
+    display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18); padding: 8px 14px; border-radius: 999px;
+    font-size: 0.85rem; color: var(--white); font-weight: 500;
+  }
+  .hero-meta-item svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--iefpi-gold); }
+  .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-card {
+    background: var(--white); color: var(--text-primary); border-radius: var(--radius-lg);
+    padding: 28px; box-shadow: var(--shadow-xl); border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  @media (min-width: 768px) { .hero-card { padding: 32px; } }
+  .hero-card-logo { width: 76px; height: 76px; border-radius: 16px; margin: -64px auto 16px; display: block; box-shadow: var(--shadow); }
+  .hero-card h2 {
+    font-size: 0.95rem; text-align: center; color: var(--text-muted); font-weight: 600;
+    margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .hero-card-title { text-align: center; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.45rem; font-weight: 800; color: var(--iefpi-navy); margin-bottom: 24px; line-height: 1.2; }
+  .hero-card-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 20px 0; border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); margin-bottom: 20px; }
+  .hero-card-stat { text-align: center; }
+  .hero-card-stat-num { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.7rem; font-weight: 800; color: var(--iefpi-navy); line-height: 1; display: block; }
+  .hero-card-stat-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; font-weight: 500; }
+  .hero-card-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .hero-card-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.9rem; color: var(--text-body); }
+  .hero-card-features li svg { width: 18px; height: 18px; color: var(--success); flex-shrink: 0; margin-top: 2px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 14px 26px; border-radius: 999px; font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700; font-size: 0.95rem; text-decoration: none; border: 2px solid transparent;
+    cursor: pointer; transition: all var(--t-base); min-height: 48px; text-align: center; line-height: 1.2;
+  }
+  .btn svg { width: 18px; height: 18px; }
+  .btn-primary { background: var(--iefpi-gold); color: var(--iefpi-navy); border-color: var(--iefpi-gold); }
+  .btn-primary:hover { background: #e6a800; border-color: #e6a800; color: var(--iefpi-navy); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .btn-secondary { background: transparent; color: var(--white); border-color: rgba(255,255,255,0.4); }
+  .btn-secondary:hover { background: rgba(255,255,255,0.1); border-color: var(--white); color: var(--white); }
+  .btn-navy { background: var(--iefpi-navy); color: var(--white); border-color: var(--iefpi-navy); }
+  .btn-navy:hover { background: var(--iefpi-navy-deep); border-color: var(--iefpi-navy-deep); color: var(--white); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .btn-outline { background: transparent; color: var(--iefpi-navy); border-color: var(--iefpi-navy); }
+  .btn-outline:hover { background: var(--iefpi-navy); color: var(--white); }
+
+  /* Section header */
+  .section-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; color: var(--iefpi-blue);
+    font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 14px;
+  }
+  .section-eyebrow::before { content: ""; display: inline-block; width: 32px; height: 2px; background: var(--iefpi-gold); border-radius: 2px; }
+  .section-navy .section-eyebrow { color: var(--iefpi-gold); }
+  .section-header { max-width: 760px; margin-bottom: 48px; }
+  .section-header.center { margin-left: auto; margin-right: auto; text-align: center; }
+  .section-header.center .section-eyebrow { justify-content: center; }
+  .section-header h2 { font-size: clamp(1.7rem, 3.5vw, 2.5rem); margin-bottom: 14px; line-height: 1.2; }
+  .section-header p { font-size: clamp(1rem, 1.5vw, 1.1rem); color: var(--text-muted); line-height: 1.6; }
+  .section-navy .section-header p { color: var(--text-muted-on-navy); }
+
+  /* Presenter note */
+  .presenter-note {
+    display: flex; gap: 14px; align-items: flex-start; background: var(--iefpi-gold-light);
+    border: 1px solid #f0d97a; border-left: 4px solid var(--iefpi-gold);
+    border-radius: var(--radius); padding: 18px 20px; margin-top: 28px;
+  }
+  .presenter-note svg { width: 22px; height: 22px; color: #a06f00; flex-shrink: 0; margin-top: 2px; }
+  .presenter-note .pn-label { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #8a5e00; display: block; margin-bottom: 4px; }
+  .presenter-note p { font-size: 0.92rem; color: #6b4d08; line-height: 1.55; }
+
+  /* Cards / grids */
+  .grid { display: grid; gap: 24px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 700px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 980px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+  .card {
+    background: var(--white); border: 1px solid var(--border-light); border-radius: var(--radius);
+    padding: 26px; box-shadow: var(--shadow-sm); transition: transform var(--t-base), box-shadow var(--t-base);
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .card-icon {
+    width: 48px; height: 48px; border-radius: 12px; background: var(--iefpi-blue-light);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+  }
+  .card-icon svg { width: 24px; height: 24px; color: var(--iefpi-blue); }
+  .card h3 { font-size: 1.15rem; margin-bottom: 10px; }
+  .card p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; }
+  .stat-num-big { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.4rem; font-weight: 800; color: var(--iefpi-navy); line-height: 1; }
+  .section-navy .stat-num-big { color: var(--iefpi-gold); }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 600ms ease, transform 600ms ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* Value equation */
+  .value-eq { display: grid; gap: 20px; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .value-eq { grid-template-columns: repeat(4, 1fr); } }
+  .veq-card { background: var(--white); border-radius: var(--radius); padding: 24px; border: 1px solid var(--border-light); position: relative; }
+  .veq-card.up { border-top: 4px solid var(--success); }
+  .veq-card.down { border-top: 4px solid var(--iefpi-blue); }
+  .veq-tag { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 999px; display: inline-block; margin-bottom: 12px; }
+  .veq-tag.up { background: var(--success-bg); color: var(--success); }
+  .veq-tag.down { background: var(--iefpi-blue-light); color: var(--iefpi-blue); }
+  .veq-card h4 { font-size: 1.05rem; margin-bottom: 8px; }
+  .veq-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.55; }
+
+  /* Problem / before-after */
+  .ba-grid { display: grid; gap: 24px; grid-template-columns: 1fr; }
+  @media (min-width: 800px) { .ba-grid { grid-template-columns: 1fr 1fr; } }
+  .ba-col { border-radius: var(--radius); padding: 28px; }
+  .ba-before { background: var(--danger-bg); border: 1px solid #fbcaca; }
+  .ba-after { background: var(--success-bg); border: 1px solid #b6e6c4; }
+  .ba-col h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; font-size: 1.2rem; }
+  .ba-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .ba-col li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.95rem; line-height: 1.5; }
+  .ba-col li svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 3px; }
+  .ba-before li { color: #7f1d1d; }
+  .ba-before li svg { color: var(--danger); }
+  .ba-after li { color: #14532d; }
+  .ba-after li svg { color: var(--success); }
+
+  /* Stack / value table */
+  .stack-list { list-style: none; display: flex; flex-direction: column; gap: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border-light); }
+  .stack-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 18px 22px; background: var(--white); border-bottom: 1px solid var(--border-light); }
+  .stack-item:last-child { border-bottom: none; }
+  .stack-item:nth-child(even) { background: var(--bg-soft); }
+  .stack-item .si-text strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1rem; color: var(--text-primary); margin-bottom: 2px; }
+  .stack-item .si-text span { font-size: 0.86rem; color: var(--text-muted); }
+  .stack-item .si-value { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: var(--iefpi-navy); white-space: nowrap; font-size: 0.98rem; }
+  .stack-total { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px; background: var(--iefpi-navy); color: var(--white); border-radius: var(--radius); margin-top: 18px; }
+  .stack-total .st-label { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.05rem; }
+  .stack-total .st-value { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.5rem; color: var(--iefpi-gold); }
+
+  /* Modules accordion */
+  .module { border: 1px solid var(--border-light); border-radius: var(--radius); margin-bottom: 14px; overflow: hidden; background: var(--white); }
+  .module-toggle {
+    width: 100%; display: flex; align-items: center; gap: 16px; padding: 20px 22px;
+    background: var(--white); border: none; cursor: pointer; text-align: left; transition: background var(--t-fast);
+  }
+  .module-toggle:hover { background: var(--bg-soft); }
+  .module-badge {
+    width: 44px; height: 44px; border-radius: 12px; background: var(--iefpi-navy); color: var(--iefpi-gold);
+    display: flex; align-items: center; justify-content: center; font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800; font-size: 1.1rem; flex-shrink: 0;
+  }
+  .module-head-text { flex: 1; min-width: 0; }
+  .module-head-text h3 { font-size: 1.08rem; margin-bottom: 2px; }
+  .module-head-text span { font-size: 0.82rem; color: var(--text-muted); }
+  .module-chev { width: 22px; height: 22px; color: var(--text-muted); flex-shrink: 0; transition: transform var(--t-base); }
+  .module-toggle[aria-expanded="true"] .module-chev { transform: rotate(180deg); }
+  .module-panel { padding: 0 22px 22px 22px; }
+  .module-panel[hidden] { display: none; }
+  .module-panel p.mp-objective { font-size: 0.92rem; color: var(--text-body); background: var(--bg-soft); padding: 14px 16px; border-radius: var(--radius-sm); border-left: 3px solid var(--iefpi-gold); margin-bottom: 16px; }
+  .module-weeks { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .module-weeks li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.92rem; color: var(--text-body); }
+  .module-weeks li svg { width: 16px; height: 16px; color: var(--iefpi-blue); flex-shrink: 0; margin-top: 4px; }
+  .module-badge-earned { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; background: var(--iefpi-gold-light); color: #8a5e00; font-weight: 700; font-size: 0.85rem; padding: 8px 14px; border-radius: 999px; }
+  .module-badge-earned svg { width: 16px; height: 16px; }
+
+  /* Tabs */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; border-bottom: 2px solid var(--border-light); }
+  [role="tab"] {
+    background: transparent; border: none; border-bottom: 3px solid transparent; margin-bottom: -2px;
+    padding: 12px 18px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.92rem;
+    color: var(--text-muted); cursor: pointer; transition: all var(--t-fast); border-radius: 8px 8px 0 0;
+  }
+  [role="tab"]:hover { color: var(--iefpi-navy); background: var(--bg-soft); }
+  [role="tab"][aria-selected="true"] { color: var(--iefpi-navy); border-bottom-color: var(--iefpi-gold); }
+  [role="tabpanel"][hidden] { display: none; }
+  .persona-card { display: grid; gap: 24px; grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 800px) { .persona-card { grid-template-columns: 1fr 1fr; } }
+  .persona-quote { font-style: italic; color: var(--iefpi-navy); font-size: 1.1rem; line-height: 1.5; border-left: 4px solid var(--iefpi-gold); padding-left: 18px; margin: 14px 0; }
+  .obj-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .obj-item { background: var(--white); border: 1px solid var(--border-light); border-radius: var(--radius); padding: 20px 22px; }
+  .obj-item .obj-q { display: flex; gap: 10px; align-items: flex-start; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; }
+  .obj-item .obj-q svg { width: 20px; height: 20px; color: var(--danger); flex-shrink: 0; margin-top: 2px; }
+  .obj-item .obj-a { display: flex; gap: 10px; align-items: flex-start; font-size: 0.94rem; color: var(--text-body); line-height: 1.55; }
+  .obj-item .obj-a svg { width: 20px; height: 20px; color: var(--success); flex-shrink: 0; margin-top: 2px; }
+
+  /* Guarantee / bonus */
+  .guarantee-box { display: flex; gap: 20px; align-items: flex-start; background: var(--white); border: 2px solid var(--iefpi-gold); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow); }
+  .guarantee-seal { width: 64px; height: 64px; border-radius: 50%; background: var(--iefpi-gold); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .guarantee-seal svg { width: 34px; height: 34px; color: var(--iefpi-navy); }
+
+  /* Pricing */
+  .pricing-grid { display: grid; gap: 24px; grid-template-columns: 1fr; }
+  @media (min-width: 800px) { .pricing-grid { grid-template-columns: 1fr 1fr; } }
+  .price-card { background: var(--white); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 30px; position: relative; }
+  .price-card.featured { border: 2px solid var(--iefpi-gold); box-shadow: var(--shadow-lg); }
+  .price-ribbon { position: absolute; top: -13px; left: 30px; background: var(--iefpi-gold); color: var(--iefpi-navy); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 6px 14px; border-radius: 999px; }
+  .price-card h3 { font-size: 1.2rem; margin-bottom: 6px; }
+  .price-card .price-sub { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 18px; }
+  .price-amount { font-family: 'Plus Jakarta Sans', sans-serif; margin-bottom: 4px; }
+  .price-amount .pa-strike { font-size: 1.1rem; color: var(--text-muted); text-decoration: line-through; margin-right: 10px; }
+  .price-amount .pa-now { font-size: 2.4rem; font-weight: 800; color: var(--iefpi-navy); }
+  .price-note { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 18px; }
+  .price-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+  .price-features li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.92rem; }
+  .price-features li svg { width: 18px; height: 18px; color: var(--success); flex-shrink: 0; margin-top: 2px; }
+  .pay-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 8px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border-light); }
+  .pay-table th { background: var(--iefpi-navy); color: var(--white); padding: 12px 14px; text-align: left; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.82rem; }
+  .pay-table td { padding: 12px 14px; border-bottom: 1px solid var(--border-light); }
+  .pay-table tr:last-child td { border-bottom: none; }
+  .pay-table tr:nth-child(even) td { background: var(--bg-soft); }
+  .pay-table .highlight td { background: var(--iefpi-gold-light) !important; font-weight: 700; color: var(--text-primary); }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .hotsale-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--danger); color: var(--white); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; padding: 8px 18px; border-radius: 999px; margin-bottom: 16px; }
+  .hotsale-badge svg { width: 16px; height: 16px; }
+  .price-card.hotsale { max-width: 640px; margin: 0 auto; }
+  .pay-options { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+  .pay-option { display: flex; align-items: center; gap: 14px; background: var(--bg-soft); border: 1px solid var(--border-light); border-radius: var(--radius); padding: 16px 18px; }
+  .pay-option .po-check { width: 26px; height: 26px; border-radius: 50%; background: var(--success-bg); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .pay-option .po-check svg { width: 16px; height: 16px; color: var(--success); }
+  .pay-option .po-body { flex: 1; min-width: 0; }
+  .pay-option .po-price { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--iefpi-navy); line-height: 1.1; }
+  .pay-option .po-desc { font-size: 0.88rem; color: var(--text-muted); margin-top: 2px; }
+  .pay-option.best { border-color: var(--iefpi-gold); background: var(--iefpi-gold-light); }
+  .pay-option .po-flag { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #8a5e00; background: rgba(245,180,0,0.35); padding: 3px 9px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+
+  /* Faculty */
+  .faculty-card { display: flex; gap: 18px; align-items: flex-start; }
+  .faculty-avatar { width: 56px; height: 56px; border-radius: 14px; background: var(--iefpi-navy); color: var(--iefpi-gold); display: flex; align-items: center; justify-content: center; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.2rem; flex-shrink: 0; }
+  .chip-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chip { background: var(--bg-light); border: 1px solid var(--border-light); border-radius: 999px; padding: 4px 12px; font-size: 0.8rem; color: var(--text-body); }
+
+  /* Timeline / agenda */
+  .agenda-list { list-style: none; display: flex; flex-direction: column; gap: 0; }
+  .agenda-item { display: flex; gap: 18px; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.12); }
+  .agenda-item:last-child { border-bottom: none; }
+  .agenda-time { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: var(--iefpi-gold); font-size: 0.95rem; min-width: 70px; flex-shrink: 0; }
+  .agenda-text strong { display: block; color: var(--white); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1rem; margin-bottom: 2px; }
+  .agenda-text span { font-size: 0.88rem; color: var(--text-muted-on-navy); }
+
+  /* CTA band */
+  .cta-band { background: linear-gradient(135deg, var(--iefpi-gold) 0%, #e6a800 100%); border-radius: var(--radius-lg); padding: 40px 32px; text-align: center; position: relative; overflow: hidden; }
+  .cta-band h2 { color: var(--iefpi-navy); font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 12px; }
+  .cta-band p { color: #5c4500; font-size: 1.05rem; max-width: 620px; margin: 0 auto 24px; }
+  .cta-band .btn-navy { box-shadow: var(--shadow-lg); }
+
+  /* Badges grid */
+  .badge-grid { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 760px) { .badge-grid { grid-template-columns: repeat(3, 1fr); } }
+  .badge-card { background: var(--white); border: 1px solid var(--border-light); border-radius: var(--radius); padding: 22px; text-align: center; }
+  .badge-medal { width: 52px; height: 52px; border-radius: 50%; background: var(--iefpi-gold-light); border: 2px solid var(--iefpi-gold); display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+  .badge-medal svg { width: 26px; height: 26px; color: #a06f00; }
+  .badge-card h4 { font-size: 0.98rem; margin-bottom: 6px; }
+  .badge-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+
+  /* Footer */
+  .site-footer { background: var(--iefpi-navy-deep); color: var(--text-muted-on-navy); padding: 56px 0 32px; }
+  .footer-grid { display: grid; gap: 36px; grid-template-columns: 1fr; }
+  @media (min-width: 800px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; } }
+  .footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .footer-brand img { width: 48px; height: 48px; border-radius: 12px; }
+  .footer-brand-text strong { display: block; color: var(--white); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem; }
+  .footer-brand-text span { font-size: 0.8rem; color: var(--text-muted-on-navy); }
+  .footer-tagline { font-style: italic; color: var(--iefpi-gold); font-size: 0.95rem; margin-top: 8px; }
+  .footer-col h4 { color: var(--white); font-size: 1rem; margin-bottom: 14px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-col a { color: var(--text-muted-on-navy); text-decoration: none; font-size: 0.9rem; transition: color var(--t-fast); }
+  .footer-col a:hover { color: var(--iefpi-gold); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 40px; padding-top: 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+  .footer-bottom p { font-size: 0.82rem; line-height: 1.6; }
+  .footer-bottom strong { color: var(--text-on-navy); }
+
+  .lead-emphasis { font-size: 1.15rem; color: var(--text-body); line-height: 1.7; }
+  .lead-emphasis strong { color: var(--iefpi-navy); }
+  .section-navy .lead-emphasis { color: var(--text-on-navy); }
+  .section-navy .lead-emphasis strong { color: var(--iefpi-gold); }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; background: var(--bg-light); border: 1px solid var(--border-light); border-radius: 999px; padding: 6px 14px; font-size: 0.85rem; color: var(--text-body); font-weight: 500; }
+  .section-navy .pill { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.18); color: var(--white); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido principal</a>
+<div class="scroll-progress-track"><div class="scroll-progress" id="scrollProgress"></div></div>
+
+<header class="site-header">
+  <div class="nav-bar">
+    <a class="brand" href="#inicio" aria-label="IEFPI — inicio">
+      <img class="brand-logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD/wAARCAE0ATQDACIAAREBAhEB/9sAQwAIBgYHBgUIBwcHCQkICgwUDQwLCwwZEhMPFB0aHx4dGhwcICQuJyAiLCMcHCg3KSwwMTQ0NB8nOT04MjwuMzQy/9sAQwEJCQkMCwwYDQ0YMiEcITIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIy/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMAAAERAhEAPwD5/ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAr3/APZl/wCZp/7dP/a1eAV7/wDsy/8AM0/9un/tagD6AooooA+AKKKKACiiigAooooAKKKKACiiigAooooAWkpQCTgc1ZjspX5I2j3qoxcnZITaW5Vpa000+JfvEsfyFWFhjT7qKPwrpjg6j30MnXitjGEcjfdQn6CpBaznpGa2KK3WBXVmbxHZGR9juP8Ann+opPsdwP8AlmfzrXyB1IoyPUU/qMO4vrEuxjG3mXrG35UwgjqMVu0hVWHIB+oqZYHsxrEd0YNFbD2kL/wY9xxVaTTj1R8+xrCeEqR8zVVoMo0lSSQyRH51IqOuZprRmoUUUUgCiiigAooooAKKKKACiiigAr3/APZl/wCZp/7dP/a1eAV7/wDsy/8AM0/9un/tagD6AooooA+AKKKKACiiigAooooAKKKKACiipIoXmbao/wDrU0r6IBnU1bhsXf5pPlH61bgtEh5+83rViu+jg76zOadfpEjjgjiHyqAfXvUlFFd8YRirRRzOTe4UUUVRIUUUUAdn4W+ILeGNJaw/sDSr4GUyebcR5fntn0GK2/8AhbGmzcXngLRJR32qo/mhrzGispUISd2aKo0rHpo8VfDLUeNQ8Ez2THq1nNwPyK/ypw8NfDHXDnS/FV1pUrdIr5MqPxYD/wBCrzCip9i18Mmh+0T3R6HqXwc8R20H2nS5bPWLbqr2ko3EfQ8fkTXCXtheabctbX1rNbTr1jmQo35GptM1nU9FnE+mX9zaSDvDIVz9R0P413tj8XJb62Ww8YaNaa3Z9C5jCSr7jtn6YPvRerHdX/ALQfkeZkAjBGR6Gqs1gj8p8renavXpfh/4a8YQvdeBdZVLkDc2l3pIdfZSeR/48PevOtW0bUtCvmstUs5bW4X+CReo9QehHuKX7qtox+/T1Ry0sLxNhxj3qOt1kV12sAQaz7iyKZaPJX07iuKthJQ1jqjop1lLRlKiiiuM2CiiigAooooAKKKKACvf/wBmX/maf+3T/wBrV4BXv/7Mv/M0/wDbp/7WoA+gKKKKAPgCiiigAooooAKKKKACiip7e3M7+ijqaqMXJ2QN21YtvbNO3oo6mtSONY1CoMClRFRQqjAFOr1qGHVNXe5w1KrlotgooorpMQooooAKKKKACiiigAooooAKKKKACiiigB8M0tvMk0EjxSodyOjbWU+oI6V6To/xMttWsV0Tx7ZLqdgeEvQv7+E/3uOv1GD9a8zorOdKM9y4zaO88W/DeXSrEa54fuhq+gSDcs8XzPEP9sDsPUdO4FcHXS+EPG+reDb4y2T+baSH9/ZyH93KP6H3H6iut8QeD9K8YaPJ4q8Dphl5vtJA+eJupKKP5Dg9vSs1OVN8s9u/+ZbipaxPIbqzDgvGMN3HrWaQQcHrW99aqXdr5g3oPn7j1rDE4a/vwNKVX7MjLoo6UV5p1BRRRQAUUUUAFe//ALMv/M0/9un/ALWrwCvf/wBmX/maf+3T/wBrUAfQFFFFAHwBRRRQAUUUUAFFFFAEkUbSyBF71sRRLFGFXpUNnB5UeSPnbrVmvVwlDlXM9zkrVLvlQUUUV2HMFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAVr+HPEmpeFdYj1LTJtki8Oh+7KvdWHcfy6isiilJJqzKTa2PVPFnh7TvGuhP418KRbJl51TTl+9G3UuAPzOOo565ryuuh8G+Lb3wdr0eoWpLwt8lxb54lj7j6jqD610HxH8K2dstt4r8PYk0HVPnAUcQSHquOwPPHYgj0rCLdOXJLbp/kW1zLmR5dfW3/AC1T/gQqhW8RkEHpWRcwGGUj+E8iuTF0OV88djehUv7rIKKKK4ToCiiigAr3/wDZl/5mn/t0/wDa1eAV7/8Asy/8zT/26f8AtagD6AooooA+AKKKKACiiigAq1ZQ+ZLuI+Vaq9a2baLyYFXueTXRhqXtJ+RnVnyxJqKKK9k4AooooEFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFejfDDxBau1z4N1w79I1cbE3H/AFUx6EemcD6MBXnNKCVYMpIYHII6ioqQU48pcZcruaniTQbrwz4gu9IuxmSB8K+OHQ8qw+orEuYfOhI7jkV654ox4++Gdn4qQBtX0j/RtQA6un979Q3/AAJvSvKaiD9pDllvsyn7srowTSVavYvLmJA4bmqtePUg4ScWd0ZcyuFFFFQMK9//AGZf+Zp/7dP/AGtXgFe//sy/8zT/ANun/tagD6AooooA+AKKKKACiiigCxaR+ZcLnoOTWvVLTkwjP6nFXa9bBwtDm7nHXleVgooorrOcCaTI/vD866v4b28N18RNFhuIo5onmIaORQyt8jdQeK+oP+Ea0LH/ACBNN/8AAVP8K562IVJpNG1Olzo+NetHSul+IUEVt8QNchgiSKJLkhURQqqNo6AVf+FFrBefEnS4LmCKeFhNujlQMpxE3Y1oqi5OfyI5fe5Tisj+8PzoyP7w/Ovsz/hGdB/6Aum/+Aif4Uf8IzoP/QE07/wET/CuX69HsbfV33PjPI/vD86XIPQivsv/AIRnQf8AoCad/wCAqf4V5J8dtL0/T9H0drKwtbZnuXDGGFUJGzvgVVPGRnJRSFKg0r3PD6TI/vD86s2IDahaqwBBmQEHv8wr7DHhrQf+gJpv/gKn+Fa1q6pWutyKdPnPjPI/vD86Mj+8Pzr7M/4RrQf+gJp3/gIn+FH/AAjWg/8AQE07/wABU/wrD69HsafV33PjTIPcUV9DfGnRtLsPAYms9Os7eX7ZEN8MCocfNxkCvEPCkaTeMNFilRXje+gVlYZDAuMgj0ropVlUi5JGc6fK7GPkf3h+dGR/eH519mf8I1oP/QE07/wET/Cj/hGdB/6Amm/+Akf+Fc/16PY0+rvufGnWivrvUfAPhTVIilzoFhz/ABRQiNv++lwa8N+Jfwubwgo1TTJJJ9JdgrCTl4GPQE91PQH14NaU8XCb5diJUZRVzzakyB1Ipa+kvhHomlXvw5sJ7rTLKeUyTZeWBGY4kPcitatVU48zJhDmdj5tyPUUV9EfGfRtLsfARms9Ns7eX7XEN8MCocZPGQK+d6VGsqsboKkOR2PQfhHrUVn4ok0W9w2n6zEbWVD03YO388lf+BVyPiHRpfD/AIiv9JmyWtZigJ/iXqp/EEGqEE8ltcRXELbZYnDow7MDkfqK9J+LkMepp4f8W26gR6rZqsuO0ijP8iR/wGk/cqp9xrWHoeU3se+AnuvNZVbrAFSD0PFYci7HZT1BxXJjoWakb4eWlhtFFFcB0BXv/wCzL/zNP/bp/wC1q8Ar3/8AZl/5mn/t0/8Aa1AH0BRRRQB8AUUUUAFFFKBkgUAbFquy3Qe2ampFGFAHQUte9TjywSPOm7ybCiiirIOu+F//ACUvQv8Aruf/AEBq+sf4fwr5O+F//JS9C/67n/0Bq+sf4fwrzMd8SOzD/Cz5J+JP/JR9e/6+j/6CtaHwf/5KhpP0m/8ARTVn/En/AJKPr3/X0f8A0Fa0Pg//AMlQ0n6Tf+imrrj/ALv8v0MX/E+Z9TV4L4k+NHiTSPE+qabb2umtDaXUkMZeJyxVTgZw3Wveu1fIHjn/AJH3xB/1/wA3/oRrgwkIzm1I6K0nGOh2P/C+fFX/AD6aV/35f/4uub8X/EPV/Gtra2+pwWcaW0hkQ26MpJIxzljXJUV6MaFOLukcrqSejZYsP+Qlaf8AXeP/ANCFfa4r4osP+Qlaf9d4/wD0IV9riuTH/ZN8P1PI/ib8Tdb8HeJ4tN06Cxkhe1WYmeNmbcWYdmHHyiuN/wCF8+Kv+fTSv+/L/wDxdJ8eP+R9tv8AsHx/+hvXl9aUKFOVNNoipUkpWR23ir4oa54v0f8AszULexSDzVlzBGwbIzjqx45rC8If8jroX/YQg/8ARi1jVs+EP+R10L/sIQf+jFrpVOMItRRk5OT1PsbtXjPxB+K2veFfGNzpNhb2D28UcbKZo2LZZcnowFezdq+X/jP/AMlNv/8ArjD/AOgCvKwsIzqWkjsqycY3R6z8MviXL42lurG/tIre+t0EoMJOyRM4PB5BBx3PWu18QaVFrfh/UNMmUMlzA8fPYkcH8Dg/hXgfwF/5Hu7/AOwe/wD6GlfR1GJgqdS0QpS5o6nxCQVO1vvDg/WvqD4Mf8kz07/rpN/6MavmW9GL+5/66v8A+hGvpr4Mf8kz07/rpN/6Mau3Fu9FGFH4yn8cv+SeH/r8h/ma+aq+lvjl/wAk8P8A1+Q/zNfNNLA/A/UMR8QV6fZn+3fgFewN802h3wlT1WNjn8sO35V5hXp3wjP26w8XaI3Iu9NLqvuAV/8AZhW1f4L9tSKe9jzE1k3y7bknsQDWsOgrP1FfmRvYioxcealcqg7TsUKKKK8g7Qr3/wDZl/5mn/t0/wDa1eAV7/8Asy/8zT/26f8AtagD6AooooA+AKKKKADvT4RmZB6kUypYP+PiP/eFOO6A2qKK7f4d+EtI8TDWbjWrq6gtdNtxO32bGcc5PIPQL0Fe9KSjG7PNSu7I4iivTP7L+EH/AEH9c/79H/43R/Znwg/6D+uf9+j/APG6y9vHs/uK9mzB+GH/ACUvQv8Aruf/AEBq+sP4fwrwvwVp/wANIvGOmSaNrGrTaish8iOZCEZtp6/IO2e9e6/w1wYualJWOqhGyPkn4k/8lH17/r6P/oK1ofB//kqGk/Sb/wBFNWf8Sf8Ako+vf9fR/wDQVrQ+D/8AyVDSfpN/6Kau6P8Au/y/Q53/ABPmfU1fLvjHwV4nvPGmt3NtoGoSwS3srxyJASrKW4IPpX1HSV5dGq6UrpHXOHMrHyF/wgXi7/oW9T/8BzXPyRvFI8cilXRirKeoI4Ir7cPSvi7WP+Q5qP8A19S/+hmvRw+IdVtNWOWrSUFcisP+Qlaf9d4//QhX2uK+KLD/AJCVp/13j/8AQhX2uKxx/wBk0w3U+b/jwQPHttyP+QfH/wChvXl+4eo/OvtiaxtLl989tDI4GNzxgnH4io/7J07H/Hjbf9+V/wAKmli1CCjYc6PM73PizOa2fCH/ACOug/8AYQg/9GLVrx+iR/EDXkRVRFvHAVRgDpVXwh/yOuhf9hCD/wBGLXepc0ObyOa1pWPsavl/4z/8lNv/APrjD/6AK+oK4HxP8JtD8V69Lq97d38c8qqrLC6BQFGB1Un9a8rDVIwnzSO2rFyjZHmPwERm8cXjgfKunvk/V0x/Kvow8Cua8I+BtF8F280elxSGSfHmzzPudgOg6AAdeABS+O/EMXhnwfqF+7gSmMxQLnlpWGFA/n9AaK81VqXiKnHkjqfJV2we9nYdGlYj8zX038Gf+SZ6d/10m/8ARjV8vdq+ofgx/wAkz07/AK6Tf+jGrtxatRRhR1mU/jl/yTw/9fkP8zXzVX1d8S9Gsdc8Jmz1DV4dKg+0Rv8AaJgCuRnC8kdfrXj3/CtfC3/RR9L/AO+F/wDi6zwdSMYNMqvFt6HmVei/BKXZ8RY4v4ZrSZCPwB/pVj/hWvhb/oo+l/8AfC//ABdb3g3w14W8JeJ7bWf+E90y5EKuvlfKmdy467z6+lb1asJQaRnCDUkzxy/h+zajdQD/AJZzOn5MR/SsrUR+7U+9besyxT67qM0Lh4pLmV0YdCpckH8qxdR/1K/71Or/AAX6BD+IZlFFFeMdwV7/APsy/wDM0/8Abp/7WrwCvf8A9mX/AJmn/t0/9rUAfQFFFFAHwBRRRQAtPgOJ0/3hUdOU4YH0NNOzA3a9N+EH7+PxZZDrPpL4H0yP/Zq8yHIr0b4J3Cx+P/szn5buzlix69G/9lNe1W1pM8+GkzzgfdH0pasX1s1nqN1asMNDM8ZHptYj+lV61WyJe513wv8A+Sl6F/13P/oDV9Y/w/hXyd8L/wDkpehf9dz/AOgNX1j/AA/hXm474kdWH+FnyT8Sf+Sj69/19H/0Fa0Pg/8A8lQ0n6Tf+imrP+JP/JR9e/6+j/6CtaHwf/5KhpP0m/8ARTV1x/3f5foYv+J8z6mr5W8ZeKfENt421yCDXdTihjvpVSNLp1VQG4AAPAr6pr5A8c/8j74g/wCv+b/0I1w4OKc7M6K7ajoQ/wDCYeJ/+hi1b/wMk/xrHdmkdndizsSSxOSSabRXqKMY7I43JvcsWH/IStP+u8f/AKEK+1xXxRYf8hK0/wCu8f8A6EK+1xXBj/snThup458UviP4g8JeKYdP0t7UW72iykSw7juLMOufYVxP/C7vGX/PSw/8Bv8A69Wvjx/yPtt/2D4//Q3ry+taFGnKmm0RUqSUmky5qupXGs6rdaldlDcXMhkkKLgZPoKveEP+R10H/sIQf+jFrFrZ8If8jroX/YQg/wDRi11NJRsjG92fY1cP4k+Kvh7wtrcuk6hHfG5iVWYxQhlwwyOciu4r5f8AjP8A8lNv/wDrjD/6AK8ehSVSfKzuqS5Y3R6JqHx+0OKI/wBn6Vf3MvbztsS/nkn9K8f8XeNtX8Z36z6lIqwxZ8m2iyI4wf5n3P8AKucor0qeGp03dbnLKrKWgV9Q/Bn/AJJlp/8A10m/9GNXy9X1D8Gf+SZaf/10m/8ARjVGN/hDofGU/jn/AMk8P/X5D/M181Yr6W+OX/JPD/1+Q/zNfNNTgfgfqPEfEFFFFdtjAKpaif3S/WrtUNRP+rH1NYYh2pM0pfGjPooorxTvCvf/ANmX/maf+3T/ANrV4BXv/wCzL/zNP/bp/wC1qAPoCiiigD4AooooAKKKKANuBt8CN7V0ngjUhpHjjRr1m2ol0iufRW+U/o1cpp75gK/3TVsEg5BwR0Ne3SfPSXocE/dmdf8AFDTDpfxF1eMLtSaUXCe4cZP65rkK9Q+KAGveGfC3i+IZ+0232W4I7SLz/MP+VeX0UHeC8hVFaR13wv8A+Sl6F/13P/oDV9Y/w/hXyd8MP+SlaF/13P8A6A1fV+9dv3h09a4sd8SOjD/Cz5L+JP8AyUfXv+vo/wDoK1ofB/8A5KhpP0m/9FNWf8SP+Sj69/19H/0Fa0Pg/wAfE/Sc+k3/AKKauuP+7/L9DF/xPmfU1fOnir4U+MNT8W6vf2mnRPb3N3JLExuYxlS2QcE8V9Fb1/vD86N6/wB4fnXlUqrpO8TrnBTVmfL3/Cm/HH/QLi/8Co/8axPEfgfX/CcEE2sWiQRzuUjKzK+SBnsfSvrzev8AeH5145+0CQdF0XBH/H0//oFdlLFznNRZjKjFRbR4ZYf8hK0/67x/+hCvtcV8UWH/ACErX/run/oQr7WDr/eH50Y/7IYbqfOPx4/5H22/7B8f/ob15fXp/wAeCD48tsH/AJh8f/ob15hXVhv4SMavxsK2fCH/ACOuhf8AYQg/9GLWNWz4Q/5HTQv+whB/6MWtZbMhbn2MK+X/AIz/APJTb/8A64w/+gCvp/ev94fnXzB8ZiD8TL/H/PGH/wBAFeXg/wCKdlf4DgKKKK9Y4Qr6h+DP/JMtP/66Tf8Aoxq+Xq+oPg0wHwy07JA/eTd/+mjVyYz+Eb0PiKvxy/5J4f8Ar8h/ma+aa+lPjiwPw8bBB/0yHp9TXzXU4H4H6jxHxBRRRXac4Vl37brjHoMVqGsSZ98zt6muPGytC3c6MOryuR0UUV5R2BXv/wCzL/zNP/bp/wC1q8Ar3/8AZl/5mn/t0/8Aa1AH0BRRRQB8AUUUUAFFFFAFuxk2z7T0bitSsFWKsCOorbicSRq47ivSwVS6cGcuIjrzHqvgHHiz4feIPBrkG6iH26xB/vDqB/wID/vs15cQVJBBBHBB7VteEvEEvhfxRY6tHkrC+JVH8UZ4Yfl+oFdD8VfDsWk+Jhqljh9L1dftVvIv3dx5YD8wfo1dC9yo10f5mT96F+xwffil3N/eP50lFbNJmdw60DjofyoopgLub+8fzo3N/eP50lFLlQXYu5v7x/OgknqSfqaSiiyC7Cl3t/eP50lFFrgGSepJ+tFFFMAooooELub+8fzpDz1NFFKyHdhRRRTEFKGI6E4+tJRQMXJPUn86SiigAooooEQ3Unl27HueBWNV3UJd0gjHRev1qlXk4ypzTt2O6hG0bhRRRXIbBXv/AOzL/wAzT/26f+1q8Ar3/wDZl/5mn/t0/wDa1AH0BRRRQB8AUUUUAFFFFABV+wmwTET15FUKcrFWDDgitKU3TkpImceZWN2vVvBc0PjzwPdeB72RV1GzBuNKlf2/g/DJH+63tXkkEomiDDr3FaGmaldaRqdvqNjKYrm3cSRsOxH9OxHoa9eaVWF4/I4U+SVmQ3FvNZ3MttcRtFPE5SSNhyrDgg1FXqvjXS7Xxz4bTx3oMQFzGoTVrROWRgPv49h+a4PY15VVU5868xTjZhRRRWhAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUyWQRRs57U+sy+n8x/LX7q/zrKtUVOFzSnDmlYqsxZix6mm0UV4jd3c9AKKKKQBXv/7Mv/M0/wDbp/7WrwCvf/2Zf+Zp/wC3T/2tQB9AUUUUAfAFFFFABRRRQAUUUUAWLacwSc52nrWsCCAQcg1g1ds7ryz5bn5T0PpXbha/K+SWxhWp82qO38E+MbvwbrYu4l86zlAju7Y9JU/xHY/h0Nb3jzwXaRWaeLPCx+0eH7z52VBzaseoI7Lnj/ZPHpXnnWus8D+ObrwhePG8Yu9Juflu7J+VcHglQeN2PwI4NdtSDT9pDf8AM54yTXLI5OivR/F3gC1m07/hKfBj/bdElBaS3TmS1PcY64Hp1H05rzitKdRTV0TKLi9QoooqyAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKhuLhYEyeT2FKTUVdjSu7IjvLjyk2qfnP6Csqnu5kcsxyTTK8evWdSXkd9OHIgooornNAooooAK9/8A2Zf+Zp/7dP8A2tXgFe//ALMv/M0/9un/ALWoA+gKKKKAPgCiiigAooooAKKKKACiiigC9aXmzEcn3ex9K0QcjNYFWra7aE7W+ZPT0ruw+K5fdnsc9WjfWJ2nhTxhq3g/UvtemzfI2POt35jlHoR6+45Fd5c+HPDXxNhfUPCskWla/gvcaXMcJIe5X/EceoFeRRyLIu5CCKmgnltp0ngleKaNtySRttZT6gjpXbKmpe9B2ZgpNaSLOqaRqGiX72Op2ktrcp1SRcZ9x2I9xxVKvTNM+J9rq9gmkePNLTVbQcJeIoE8XvxjP1GD9ade/Cu11q2bUfAutQapbYybSVws0ft2/UCkq3LpUVvyBwvrE8xoq7qekajo1ybbU7Ge0mB+7MhXP07H8KpVsmmtDNoKKKKYgooooAKKKKACiiigAooooAKKKq3F4sfyphm/QVM5xgryKjFydkSXFwsKZPLHoKyZJGlcsxyaRnZ2LMck02vKr4h1HZbHbTpKHqFFFFcpqFFFFABRRRQAV7/+zL/zNP8A26f+1q8Ar3/9mX/maf8At0/9rUAfQFFFFAHwBRRRQAUUUUAFFFFABRRRQAUUUUASRyvE2UODWhDfI+BJ8rfpWXRW9KvOnsROnGW5vAg89qsWd7dafcrc2VzLbzp92SJyrD8RXPRXEkX3W49O1XI9QU8SLj3Fd8MVTmrS0OWVGUdUep6b8YNYW2Fl4gsbLXbPoVuYwH/PGD+Iq2ZfhP4jGZI9Q8OXT9dmXiB/8eGPwFeWJNHJ9xwafmtFSi9YO3oTzvaSPTj8JLPURu8O+MtJvyfuxyMEb/x0n+VUbn4MeNYM7LG2uB6xXK8/99Yrz/jOe/rV631rVbQD7Nqd7CB08u4dcfkaOWqtmn8gvB9Ddl+GfjSE4bw9dn/cKt/I1z+o6ZfaRevZajaS2tygBaKVcEA9K1YvHXiyEYTxHqYHvcsf51k6hqN7qt695qF1NdXL4DSytuYgcCqj7S/vWsJ8ttCrRRRWpmFFIWCjJIH1qCS9iTodx9qmUoxWrKUW9ixUcs8cI+ZsH071ny38j8J8g9utVSSTknJrkqYyK0hqbwoN/EWp715cqvyr+tVKKK8+dSU3eR0xioqyCiiisygooooAKKKKACiiigAr3/8AZl/5mn/t0/8Aa1eAV7/+zL/zNP8A26f+1qAPoCiiigD4AooooAKKKKACiiigAooooAKKKKACiiigAooooAWpUuZk6OcehqGiqjKUdmJpPctrqEw67T9RTxqLd4x+dUaK1WJqrqQ6UOxof2l/0y/8epDqXpF+tUKKr63V7i9jDsXTqMh6KoqJr2duN+PoKr0VLxFR9SlTiug5nZzlmJ+pptFFYtt7l2CiiikAUUUUAFFFFABRRRQAUUUUAFFFFABXv/7Mv/M0/wDbp/7WrwCvf/2Zf+Zp/wC3T/2tQB9AUUUUAfAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFe/8A7Mv/ADNP/bp/7WrwCvf/ANmX/maf+3T/ANrUAfQFFFFAHn//AApL4ef9C9/5O3H/AMco/wCFJfDz/oXv/J24/wDjlegUUAef/wDCkvh5/wBC9/5O3H/xyj/hSXw8/wChe/8AJ24/+OV6BRQB5/8A8KS+Hn/Qvf8Ak7cf/HKP+FJfDz/oXv8AyduP/jlegUUAef8A/Ckvh5/0L3/k7cf/AByj/hSXw8/6F7/yduP/AI5XoFFAHn//AApL4ef9C9/5O3H/AMco/wCFJfDz/oXv/J24/wDjlegUUAef/wDCkvh5/wBC9/5O3H/xyj/hSXw8/wChe/8AJ24/+OV6BRQB5/8A8KS+Hn/Qvf8Ak7cf/HKP+FJfDz/oXv8AyduP/jlegUUAef8A/Ckvh5/0L3/k7cf/AByj/hSXw8/6F7/yduP/AI5XoFFAHn//AApL4ef9C9/5O3H/AMco/wCFJfDz/oXv/J24/wDjlegUUAef/wDCkvh5/wBC9/5O3H/xyj/hSXw8/wChe/8AJ24/+OV6BRQB5/8A8KS+Hn/Qvf8Ak7cf/HKP+FJfDz/oXv8AyduP/jlegUUAef8A/Ckvh5/0L3/k7cf/AByj/hSXw8/6F7/yduP/AI5XoFFAHn//AApL4ef9C9/5O3H/AMco/wCFJfDz/oXv/J24/wDjlegUUAef/wDCkvh5/wBC9/5O3H/xyj/hSXw8/wChe/8AJ24/+OV6BRQB5/8A8KS+Hn/Qvf8Ak7cf/HKP+FJfDz/oXv8AyduP/jlegUUAef8A/Ckvh5/0L3/k7cf/AByj/hSXw8/6F7/yduP/AI5XoFFAHn//AApL4ef9C9/5O3H/AMco/wCFJfDz/oXv/J24/wDjlegUUAef/wDCkvh5/wBC9/5O3H/xyj/hSXw8/wChe/8AJ24/+OV6BRQB5/8A8KS+Hn/Qvf8Ak7cf/HK6Dwx4J8O+DvtX9gaf9j+1bPO/fSSbtudv32OMbm6etdBRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQB//2Q==" alt="Logotipo del IEFPI">
+      <span class="brand-text">
+        <strong>IEFPI</strong>
+        <span>Modelamiento y Estadística Multivariante con IA</span>
+      </span>
+    </a>
+    <div class="header-actions">
+      <a class="header-cta" href="https://wa.me/525531198355" target="_blank" rel="noopener">Inscribirme ahora</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú de navegación">
+        <svg id="menuIconOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <svg id="menuIconClose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Navegación principal">
+    <ul>
+      <li class="menu-section-label">La presentación</li>
+      <li><a href="#problema">El problema que vives hoy</a></li>
+      <li><a href="#solucion">La nueva categoría</a></li>
+      <li><a href="#para-quien">¿Es para ti?</a></li>
+      <li><a href="#oferta">La oferta de valor</a></li>
+      <li class="menu-section-label">El programa</li>
+      <li><a href="#transformacion">Tu transformación</a></li>
+      <li><a href="#temario">Temario · 6 módulos</a></li>
+      <li><a href="#insignias">Insignias y diploma</a></li>
+      <li><a href="#docentes">Claustro docente</a></li>
+      <li class="menu-section-label">Decisión</li>
+      <li><a href="#objeciones">Dudas frecuentes</a></li>
+      <li><a href="#garantia">Garantía y bonos</a></li>
+      <li><a href="#inversion">Promoción Hot Sale</a></li>
+      <li><a class="nav-cta-mobile" href="https://wa.me/525531198355" target="_blank" rel="noopener">Inscribirme ahora</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="reveal in">
+        <span class="hero-eyebrow">Plática informativa · Diplomado 004-26</span>
+        <h1>Domina el análisis estadístico que exigen las revistas científicas, los institutos de investigación y las empresas — <em>sin programar ni pagar licencias</em>.</h1>
+        <p class="hero-lead">Del análisis predictivo a las ecuaciones estructurales, potenciados por inteligencia artificial generativa. El primer programa en el mundo que enseña SEM, CFA, mediación y clustering usando solo IA, en español.</p>
+        <div class="hero-meta">
+          <span class="hero-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>18 semanas · 144 horas</span>
+          <span class="hero-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Sábados 9:00–12:00 CDMX</span>
+          <span class="hero-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>En línea, en vivo (Zoom)</span>
+        </div>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="https://iefpi.com.mx/diplomado-modelamiento-estadistico-multivar-con-ia" target="_blank" rel="noopener">
+            Ver el diplomado completo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a class="btn btn-secondary" href="#oferta">Ver la oferta</a>
+        </div>
+      </div>
+      <div class="reveal in">
+        <div class="hero-card">
+          <img class="hero-card-logo" src="data:image/jpeg;base64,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" alt="Logotipo del IEFPI">
+          <h2>Diplomado 004-26</h2>
+          <p class="hero-card-title">Modelamiento y Estadística Multivariante con IA Generativa</p>
+          <div class="hero-card-stats">
+            <div class="hero-card-stat"><span class="hero-card-stat-num">12</span><span class="hero-card-stat-label">técnicas multivariantes</span></div>
+            <div class="hero-card-stat"><span class="hero-card-stat-num"><svg viewBox="0 0 24 24" fill="none" stroke="var(--iefpi-navy)" stroke-width="2" style="width:30px;height:30px;display:inline-block;vertical-align:middle;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span><span class="hero-card-stat-label">Certificado de Competencias Digitales (blockchain)</span></div>
+            <div class="hero-card-stat"><span class="hero-card-stat-num">$0</span><span class="hero-card-stat-label">en licencias de software</span></div>
+            <div class="hero-card-stat"><span class="hero-card-stat-num">18</span><span class="hero-card-stat-label">semanas en línea</span></div>
+          </div>
+          <ul class="hero-card-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Clases en vivo + grabadas, modelo aula invertida</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Tutor personal durante las 18 semanas</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Proyecto integrador listo para tesis o negocio</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Diploma con validez curricular</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- PROBLEMA / STORY (Hormozi: identify the pain) -->
+<section id="problema" class="section-soft">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-eyebrow">El problema</span>
+      <h2>Tienes los datos. Tienes las hipótesis. Lo que te falta es ejecutar el análisis.</h2>
+      <p>Esta historia se repite cientos de miles de veces al año en América Latina — en investigación, en salud y en los negocios.</p>
+    </div>
+
+    <div class="container-narrow reveal" style="margin:0 auto 40px;">
+      <p class="lead-emphasis">Imagina a una investigadora que acaba de recopilar datos de 400 participantes para su tesis doctoral. Su comité le exige un modelo de ecuaciones estructurales con análisis factorial confirmatorio y mediación. Busca tutoriales de AMOS y descubre que necesita una licencia de SPSS Premium de <strong>$3,830 USD al año</strong>. Intenta lavaan en R y se pierde en la sintaxis. Considera Mplus: <strong>$595 USD</strong> y una interfaz para programadores. Termina contratando a un consultor: <strong>$1,500 USD</strong> por un análisis que no entiende ni puede defender.</p>
+    </div>
+
+    <div class="ba-grid reveal">
+      <div class="ba-col ba-before">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Las dos barreras históricas</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span><strong>El costo del software.</strong> Mplus $595+, AMOS requiere SPSS Premium ($3,830/año), LISREL $399/año. Inalcanzable para un presupuesto de formación de $200–$1,000 USD anuales.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span><strong>La complejidad del código.</strong> Aprender R o Python a profundidad toma 6–12 meses que no tienes entre guardias, consultas, clases o entregables.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span><strong>La brecha universidad–mercado.</strong> Te enseñaron SPSS y R básico, pero el mercado pide modelamiento predictivo y segmentación con IA.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span><strong>La ansiedad estadística.</strong> Es la materia que más ansiedad genera; los MOOCs de estadística tienen tasas de finalización por debajo del 13%.</span></li>
+        </ul>
+      </div>
+      <div class="ba-col ba-after">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Hoy la historia tiene otro final</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>La IA generativa — Claude, ChatGPT, Julius AI — ejecuta un modelo SEM completo, con CFA, mediación y comparaciones multigrupo, formulando las instrucciones correctas.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Sin código. Sin licencias. Sin intermediarios.</strong></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Pero la herramienta sola no basta: necesita a alguien que sepa qué preguntar, cómo validar los resultados y cuándo la IA se equivoca.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Ese alguien eres tú.</strong></span></li>
+        </ul>
+      </div>
+    </div>
+
+    
+  </div>
+</section>
+
+<!-- SOLUCIÓN / NUEVA CATEGORÍA -->
+<section id="solucion" class="section-navy">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-eyebrow">La solución</span>
+      <h2>No es un curso más de estadística. Es el primero de una nueva categoría.</h2>
+      <p>Modelamiento estadístico potenciado por IA, en español, para profesionales que el software tradicional dejó atrás.</p>
+    </div>
+    <div class="container-narrow reveal" style="margin:0 auto 44px;">
+      <p class="lead-emphasis">Este diplomado nace para formar la <strong>primera generación de profesionales</strong> capaces de ejecutar, interpretar y comunicar análisis multivariantes avanzados usando exclusivamente inteligencia artificial generativa. Elimina las dos barreras históricas: el costo del software y la complejidad del código.</p>
+    </div>
+    <div class="grid grid-4 reveal">
+      <div class="card" style="background:var(--iefpi-navy-mid); border-color:rgba(255,255,255,0.15);">
+        <span class="stat-num-big">0</span>
+        <p style="color:var(--text-on-navy); font-weight:600; margin-top:8px;">programas en el mundo enseñan SEM con IA generativa</p>
+        <p style="color:var(--text-muted-on-navy); margin-top:6px; font-size:0.84rem;">Estudio de mercado IEFPI 2025</p>
+      </div>
+      <div class="card" style="background:var(--iefpi-navy-mid); border-color:rgba(255,255,255,0.15);">
+        <span class="stat-num-big">+56%</span>
+        <p style="color:var(--text-on-navy); font-weight:600; margin-top:8px;">de prima salarial para profesionales con habilidades de IA</p>
+        <p style="color:var(--text-muted-on-navy); margin-top:6px; font-size:0.84rem;">PwC AI Jobs Barometer 2025</p>
+      </div>
+      <div class="card" style="background:var(--iefpi-navy-mid); border-color:rgba(255,255,255,0.15);">
+        <span class="stat-num-big">92.5%</span>
+        <p style="color:var(--text-on-navy); font-weight:600; margin-top:8px;">de precisión de la IA con prompts estadísticos avanzados</p>
+        <p style="color:var(--text-muted-on-navy); margin-top:6px; font-size:0.84rem;">JMIR 2025</p>
+      </div>
+      <div class="card" style="background:var(--iefpi-navy-mid); border-color:rgba(255,255,255,0.15);">
+        <span class="stat-num-big">+95%</span>
+        <p style="color:var(--text-on-navy); font-weight:600; margin-top:8px;">crecieron las vacantes de análisis de datos en México en un año</p>
+        <p style="color:var(--text-muted-on-navy); margin-top:6px; font-size:0.84rem;">ExecuTrain 2023</p>
+      </div>
+    </div>
+    
+  </div>
+</section>
+<!-- PARA QUIÉN -->
+<section id="para-quien">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-eyebrow">¿Es para ti?</span>
+      <h2>Tres perfiles, un mismo punto de partida</h2>
+      <p>Profesionales de cualquier disciplina que cursaron el Diplomado 021-25 del IEFPI o que demuestran conocimientos equivalentes en estadística inferencial y manejo básico de IA generativa.</p>
+    </div>
+    <div class="reveal">
+      <div class="tabs" role="tablist" aria-label="Perfiles a los que se dirige el diplomado">
+        <button role="tab" id="tab-sofia" aria-selected="true" aria-controls="panel-sofia" tabindex="0">Investigación académica</button>
+        <button role="tab" id="tab-carlos" aria-selected="false" aria-controls="panel-carlos" tabindex="-1">Salud / clínica</button>
+        <button role="tab" id="tab-ana" aria-selected="false" aria-controls="panel-ana" tabindex="-1">Datos / negocios</button>
+      </div>
+
+      <div role="tabpanel" id="panel-sofia" aria-labelledby="tab-sofia">
+        <div class="persona-card">
+          <div>
+            <h3>«Dr. Sofía» — Investigadora en ciencias sociales</h3>
+            <p class="persona-quote">«Quiero ejecutar mis propios SEM sin depender de nadie, y publicar en revistas Q1–Q2.»</p>
+            <p style="color:var(--text-muted); font-size:0.95rem;">Necesita publicar con SEM, CFA y mediación para su grado o productividad académica (SNI, Colciencias). Ha intentado AMOS y lavaan sin éxito y paga $500–$3,000 USD a consultores que ejecutan modelos que ella no controla.</p>
+          </div>
+          <div class="card" style="background:var(--bg-soft);">
+            <h4 style="font-size:0.95rem; margin-bottom:12px; color:var(--iefpi-navy);">Lo que se lleva</h4>
+            <div class="pill-row">
+              <span class="pill">Validación de instrumentos (CFA, AVE)</span>
+              <span class="pill">Invarianza multigrupo</span>
+              <span class="pill">Reporte APA con IA</span>
+              <span class="pill">SEM completo con mediación</span>
+            </div>
+            <p style="margin-top:16px; font-size:0.86rem; color:var(--text-muted);">Mercado: 140,000–175,000 investigadores en ciencias sociales y educación en LATAM.</p>
+          </div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-carlos" aria-labelledby="tab-carlos" hidden>
+        <div class="persona-card">
+          <div>
+            <h3>«Dr. Carlos» — Profesional de salud / investigación clínica</h3>
+            <p class="persona-quote">«Quiero analizar mis datos clínicos sin depender del departamento de bioestadística.»</p>
+            <p style="color:var(--text-muted); font-size:0.95rem;">Médico, nutriólogo, psicólogo o epidemiólogo que necesita regresión logística, análisis de supervivencia y modelos mixtos para su tesis o protocolos. No tiene tiempo entre guardias y consultas para aprender R o SPSS a profundidad.</p>
+          </div>
+          <div class="card" style="background:var(--bg-soft);">
+            <h4 style="font-size:0.95rem; margin-bottom:12px; color:var(--iefpi-navy);">Lo que se lleva</h4>
+            <div class="pill-row">
+              <span class="pill">Regresión logística y de Poisson</span>
+              <span class="pill">Modelos de riesgo clínico</span>
+              <span class="pill">Segmentación de pacientes</span>
+              <span class="pill">Resultados defendibles</span>
+            </div>
+            <p style="margin-top:16px; font-size:0.86rem; color:var(--text-muted);">Mercado: 200,000–400,000 profesionales de salud investigadores activos en LATAM.</p>
+          </div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-ana" aria-labelledby="tab-ana" hidden>
+        <div class="persona-card">
+          <div>
+            <h3>«Ana» — Analista de datos / BI / marketing analytics</h3>
+            <p class="persona-quote">«Quiero pasar de hacer dashboards a construir modelos predictivos, y ganar como Data Scientist.»</p>
+            <p style="color:var(--text-muted); font-size:0.95rem;">Domina Excel, Power BI, SQL y quizá Python básico. Su jefe le pide modelos predictivos, segmentaciones avanzadas y análisis de churn. Siente que la IA automatiza su trabajo actual y necesita escalar.</p>
+          </div>
+          <div class="card" style="background:var(--bg-soft);">
+            <h4 style="font-size:0.95rem; margin-bottom:12px; color:var(--iefpi-navy);">Lo que se lleva</h4>
+            <div class="pill-row">
+              <span class="pill">Segmentación RFM + K-Means</span>
+              <span class="pill">Predicción de churn</span>
+              <span class="pill">Storytelling para C-suite</span>
+              <span class="pill">Modelos predictivos sin código</span>
+            </div>
+            <p style="margin-top:16px; font-size:0.86rem; color:var(--text-muted);">Mercado: 7,000+ vacantes anuales solo en México; 11.5 M de nuevos empleos globales en data science proyectados para 2026.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-narrow reveal" style="margin-top:32px;">
+      <div class="card" style="border-left:4px solid var(--iefpi-gold);">
+        <h4 style="margin-bottom:10px;">Requisitos de ingreso</h4>
+        <ul class="module-weeks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Título de licenciatura o cursar los últimos semestres.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Haber cursado el Diplomado en Análisis Estadístico con IA del IEFPI o contar con conocimientos en estadística descriptiva e inferencial paramétrica y no paramétrica clásica.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Cuenta activa en al menos una herramienta de IA (ChatGPT, Claude o Julius AI).</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Computadora con conexión a internet estable para las sesiones síncronas.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- OFERTA / VALUE EQUATION (Hormozi core) -->
+<section id="oferta" class="section-soft">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-eyebrow">La ecuación de valor</span>
+      <h2>Una oferta tan buena que decir «no» sería lo ilógico</h2>
+      <p>El valor de una oferta sube cuando aumentan el resultado soñado y la probabilidad de lograrlo, y baja cuando se reducen el tiempo y el esfuerzo necesarios. Este diplomado está diseñado para maximizar los cuatro.</p>
+    </div>
+
+    <div class="value-eq reveal">
+      <div class="veq-card up">
+        <span class="veq-tag up">↑ Maximiza</span>
+        <h4>Resultado soñado</h4>
+        <p>Pasar de «sé hacer pruebas t y ANOVA» a «diseño, ejecuto e interpreto modelos SEM completos con mediación, CFA y comparaciones multigrupo». Publicar en revistas indexadas o construir modelos predictivos que el mercado paga +56% más.</p>
+      </div>
+      <div class="veq-card up">
+        <span class="veq-tag up">↑ Maximiza</span>
+        <h4>Probabilidad de lograrlo</h4>
+        <p>Clases en vivo, tutor personal, datasets sectoriales, foros con retroalimentación y verificación cruzada entre Claude, ChatGPT y Julius. Prompts que alcanzan 92.5% de precisión. No estás solo frente a un tutorial.</p>
+      </div>
+      <div class="veq-card down">
+        <span class="veq-tag down">↓ Reduce</span>
+        <h4>Tiempo hasta el resultado</h4>
+        <p>18 semanas en vez de los 6–12 meses que toma aprender R o Python. Cada semana ejecutas una técnica real sobre tu propio proyecto. ROI recuperable en 2–6 meses.</p>
+      </div>
+      <div class="veq-card down">
+        <span class="veq-tag down">↓ Reduce</span>
+        <h4>Esfuerzo y sacrificio</h4>
+        <p>Sin programar y sin pagar licencias ($195–$3,830 USD/año eliminados). Formulas instrucciones en lenguaje natural. Modelo de aula invertida con sesiones grabadas para que avances a tu ritmo.</p>
+      </div>
+    </div>
+
+    
+  </div>
+</section>
+
+<!-- VALUE STACK -->
+<section id="stack" class="section-navy">
+  <div class="container container-narrow">
+    <div class="section-header center reveal">
+      <span class="section-eyebrow">Todo lo que incluye</span>
+      <h2>Lo que tendrías que pagar por separado</h2>
+      <p>Apilamos cada componente con su valor de referencia en el mercado. Después comparamos con la inversión real del diplomado.</p>
+    </div>
+    <div class="reveal">
+      <ul class="stack-list">
+        <li class="stack-item"><div class="si-text"><strong>144 horas de formación (54 en vivo + 90 guiadas)</strong><span>18 sesiones sabatinas de 3 h vía Zoom, modelo aula invertida</span></div><span class="si-value">Diplomados comparables: $17,000–$100,000 MXN</span></li>
+        <li class="stack-item"><div class="si-text"><strong>Dominio de 12 técnicas multivariantes</strong><span>Regresión avanzada, PCA, EFA, clustering, MANOVA, mediación, moderación, CFA, SEM</span></div><span class="si-value">Consultoría: $500–$3,000 USD por análisis</span></li>
+        <li class="stack-item"><div class="si-text"><strong>Cero licencias de software</strong><span>Trabajas con IA gratuita o de muy bajo costo</span></div><span class="si-value">Ahorro: $195–$3,830 USD/año</span></li>
+        <li class="stack-item"><div class="si-text"><strong>Tutor personal durante 18 semanas</strong><span>Acompañamiento y seguimiento académico individual</span></div><span class="si-value">Tutoría privada: $40–$80 USD/hora</span></li>
+        <li class="stack-item"><div class="si-text"><strong>6 insignias digitales verificables en LinkedIn</strong><span>Sistema de microcredenciales blockchain del IEFPI</span></div><span class="si-value">El 96% de empleadores las valoran (Coursera)</span></li>
+        <li class="stack-item"><div class="si-text"><strong>Datasets sectoriales + foros + clases grabadas</strong><span>Academia, salud y negocios; comunidad de egresados</span></div><span class="si-value">Incluido</span></li>
+        <li class="stack-item"><div class="si-text"><strong>Proyecto integrador con defensa ante comité</strong><span>Portafolio listo para tesis, publicación o presentación ejecutiva</span></div><span class="si-value">Incluido</span></li>
+        <li class="stack-item"><div class="si-text"><strong>Diploma con valor curricular</strong></div><span class="si-value">Incluido</span></li>
+      </ul>
+      <div class="stack-total">
+        <span class="st-label">Tu inversión, en lugar de todo lo anterior por separado</span>
+        <span class="st-value">desde $9,999 MXN</span>
+      </div>
+    </div>
+    <div class="reveal">
+    </div>
+  </div>
+</section>
+<!-- TRANSFORMACIÓN -->
+<section id="transformacion">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-eyebrow">Tu transformación</span>
+      <h2>En 18 semanas pasas de analizar a modelar</h2>
+      <p>El salto del análisis bivariado al modelamiento causal multivariante, eliminando las dos barreras históricas: el costo del software y la complejidad del código.</p>
+    </div>
+    <div class="grid grid-3 reveal">
+      <div class="card">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <h3>Aprenderás a</h3>
+        <p>Ejecutar las 12 técnicas multivariantes más demandadas por el mercado laboral y la academia, usando solo IA generativa como herramienta.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <h3>Podrás aplicar</h3>
+        <p>Regresión predictiva, segmentación de clientes, validación de instrumentos, ecuaciones estructurales y análisis de mediación/moderación — sin código, sin licencias y sin intermediarios.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <h3>Transformarás</h3>
+        <p>Tu perfil profesional al dominar una competencia que ninguna universidad enseña todavía, posicionándote en la intersección más valiosa del mercado analítico.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-3 reveal" style="margin-top:24px;">
+      <div class="card" style="text-align:center;"><span class="stat-num-big">&gt;92%</span><p style="margin-top:10px;">de precisión en prompt engineering estadístico avanzado</p></div>
+      <div class="card" style="text-align:center;"><span class="stat-num-big">2–6 meses</span><p style="margin-top:10px;">de retorno de inversión promedio para egresados</p></div>
+      <div class="card" style="text-align:center;"><span class="stat-num-big">3 proyectos</span><p style="margin-top:10px;">reales: investigación (SEM + CFA), salud (riesgo + clustering), negocios (churn + segmentación)</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- METODOLOGÍA -->
+<section class="section-soft">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-eyebrow">Cómo aprendes</span>
+      <h2>Modelo Avance-Me® y sistema SEPAA®</h2>
+      <p>Cada semana atraviesas cuatro fases diseñadas para que apliques de inmediato lo aprendido sobre tu propio proyecto.</p>
+    </div>
+    <div class="grid grid-4 reveal">
+      <div class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.2" y1="4.2" x2="5.6" y2="5.6"/><line x1="18.4" y1="18.4" x2="19.8" y2="19.8"/></svg></div><h3>1 · Despertar</h3><p>Preclase asíncrona: video conceptual, lectura dirigida y dataset de práctica. La IA contextualiza antes de la sesión.</p></div>
+      <div class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><h3>2 · Profundizar</h3><p>Clase en vivo: el instructor demuestra la técnica con un caso real y ejecuta el análisis con IA en tiempo real.</p></div>
+      <div class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><h3>3 · Aplicar</h3><p>Posclase: replicas el análisis con otro dataset, formulas tus propios prompts y verificas resultados con tus pares.</p></div>
+      <div class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><h3>4 · Transferir</h3><p>Aplicas cada técnica a tu proyecto personal — tesis, investigación o caso de negocio — construyendo tu portafolio.</p></div>
+    </div>
+    <div class="reveal" style="margin-top:24px;">
+      <div class="pill-row" style="justify-content:center;">
+        <span class="pill">Claude (principal)</span>
+        <span class="pill">Julius AI (principal)</span>
+        <span class="pill">ChatGPT — Advanced Data Analysis (complementaria)</span>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- TEMARIO -->
+<section id="temario">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-eyebrow">El programa</span>
+      <h2>6 módulos · 18 semanas · 144 horas</h2>
+      <p>Toca cada módulo para ver las semanas y la insignia que se obtiene al completarlo.</p>
+    </div>
+    <div class="container-narrow reveal" style="margin:0 auto;">
+
+      <div class="module">
+        <button class="module-toggle" aria-expanded="false" aria-controls="mod1"><span class="module-badge">I</span><span class="module-head-text"><h3>Fundamentos del análisis multivariante con IA</h3><span>Semanas 1–3 · 9 h síncronas · Pensador Multivariante</span></span><svg class="module-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="module-panel" id="mod1" hidden>
+          <p class="mp-objective">Establecer las bases conceptuales y tecnológicas para abordar el análisis multivariante con IA, desarrollando un pensamiento crítico que permita validar, cuestionar y optimizar cada output.</p>
+          <ul class="module-weeks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><strong>Sem. 1.</strong> Del análisis bivariado al pensamiento multivariante: clasificación de técnicas y árbol de decisión.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><strong>Sem. 2.</strong> Prompt engineering avanzado: de la precisión del 32% al 92%; ecosistema de herramientas y flujo de trabajo profesional.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><strong>Sem. 3.</strong> Preparación de datos y supuestos: normalidad multivariante (Mardia), multicolinealidad (VIF), Mahalanobis, imputación.</li>
+          </ul>
+          <span class="module-badge-earned"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>Insignia: Pensador Multivariante</span>
+        </div>
+      </div>
+
+      <div class="module">
+        <button class="module-toggle" aria-expanded="false" aria-controls="mod2"><span class="module-badge">II</span><span class="module-head-text"><h3>Modelamiento predictivo avanzado con IA</h3><span>Semanas 4–8 · 15 h síncronas · Modelador Predictivo</span></span><svg class="module-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="module-panel" id="mod2" hidden>
+          <p class="mp-objective">Construir, evaluar e interpretar modelos de regresión avanzada (múltiple, logística y GLM) para predecir resultados en investigación, salud pública y analítica de negocios. Cubre las técnicas #1 y #2 más demandadas en empleo.</p>
+          <ul class="module-weeks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><strong>Sem. 4.</strong> Regresión lineal múltiple: diagnóstico, supuestos y construcción del modelo.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><strong>Sem. 5.</strong> Regresión logística binaria: odds ratio, curva ROC/AUC, credit scoring y predicción de churn.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><strong>Sem. 6.</strong> Regresión logística multinomial y ordinal.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><strong>Sem. 7.</strong> Modelos lineales generalizados (GLM): Poisson, binomial negativa, gamma.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><strong>Sem. 8.</strong> Taller integrador: verificación cruzada entre Claude, ChatGPT y Julius; reporte APA y ejecutivo.</li>
+          </ul>
+          <span class="module-badge-earned"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>Insignia: Modelador Predictivo</span>
+        </div>
+      </div>
+
+      <div class="module">
+        <button class="module-toggle" aria-expanded="false" aria-controls="mod3"><span class="module-badge">III</span><span class="module-head-text"><h3>Reducción, descubrimiento y segmentación con IA</h3><span>Semanas 9–11 · 9 h síncronas · Explorador de Patrones</span></span><svg class="module-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="module-panel" id="mod3" hidden>
+          <p class="mp-objective">Aplicar técnicas de interdependencia (PCA, análisis factorial exploratorio y clustering) para descubrir estructuras latentes, reducir complejidad y segmentar poblaciones.</p>
+          <ul class="module-weeks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><strong>Sem. 9.</strong> Análisis de componentes principales (PCA): KMO, Bartlett, scree plot, biplots.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><strong>Sem. 10.</strong> Análisis factorial exploratorio (EFA): rotaciones, fiabilidad (alfa, omega), del EFA al CFA.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><strong>Sem. 11.</strong> Clustering: jerárquico, K-Means, Two-Step; segmentación RFM y perfiles de pacientes.</li>
+          </ul>
+          <span class="module-badge-earned"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>Insignia: Explorador de Patrones</span>
+        </div>
+      </div>
+
+      <div class="module">
+        <button class="module-toggle" aria-expanded="false" aria-controls="mod4"><span class="module-badge">IV</span><span class="module-head-text"><h3>Análisis multivariante de dependencia grupal con IA</h3><span>Semanas 12–14 · 9 h síncronas · Analista de Efectos Complejos</span></span><svg class="module-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="module-panel" id="mod4" hidden>
+          <p class="mp-objective">Ejecutar técnicas que comparan grupos sobre múltiples variables (ANCOVA, MANOVA, MANCOVA) y modelan relaciones causales indirectas (mediación) y condicionales (moderación) con el framework PROCESS de Hayes.</p>
+          <ul class="module-weeks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><strong>Sem. 12.</strong> ANCOVA, MANOVA y MANCOVA: Lambda de Wilks, traza de Pillai, medias ajustadas.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><strong>Sem. 13.</strong> Mediación: efecto indirecto, bootstrapping, mediación múltiple, PROCESS modelos 4 y 6.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><strong>Sem. 14.</strong> Moderación y mediación moderada: Johnson-Neyman, PROCESS modelos 1, 7, 8 y 14.</li>
+          </ul>
+          <span class="module-badge-earned"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>Insignia: Analista de Efectos Complejos</span>
+        </div>
+      </div>
+
+      <div class="module">
+        <button class="module-toggle" aria-expanded="false" aria-controls="mod5"><span class="module-badge">V</span><span class="module-head-text"><h3>Ecuaciones estructurales (SEM) con IA — el diferenciador absoluto</h3><span>Semanas 15–17 · 9 h síncronas · Arquitecto de Modelos Estructurales</span></span><svg class="module-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="module-panel" id="mod5" hidden>
+          <p class="mp-objective">Diseñar, estimar, evaluar e interpretar modelos CFA y SEM completos asistidos por IA. Ningún programa en el mundo enseña SEM con IA generativa: este módulo es el diferenciador absoluto del diplomado.</p>
+          <ul class="module-weeks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><strong>Sem. 15.</strong> Análisis factorial confirmatorio (CFA): índices de ajuste (RMSEA, CFI, TLI, SRMR), AVE, Fornell-Larcker, HTMT; código lavaan/semopy con IA.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><strong>Sem. 16.</strong> SEM completo: modelo de medición vs. estructural, estrategia de dos pasos, efectos directos e indirectos.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><strong>Sem. 17.</strong> SEM avanzado: multigrupo, invarianza (configural, métrica, escalar, estricta), PLS-SEM, modelos de segundo orden.</li>
+          </ul>
+          <span class="module-badge-earned"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>Insignia: Arquitecto de Modelos Estructurales</span>
+        </div>
+      </div>
+
+      <div class="module">
+        <button class="module-toggle" aria-expanded="false" aria-controls="mod6"><span class="module-badge">VI</span><span class="module-head-text"><h3>Proyecto integrador: storytelling estadístico y defensa</h3><span>Semana 18 · 3 h síncronas · Estratega de Datos Multivariantes</span></span><svg class="module-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="module-panel" id="mod6" hidden>
+          <p class="mp-objective">Integrar todas las competencias en un proyecto final que demuestre dominio técnico, pensamiento crítico y capacidad de comunicación, defendiendo los hallazgos ante un comité evaluador.</p>
+          <ul class="module-weeks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><strong>Sem. 18.</strong> Proyecto con al menos tres técnicas del diplomado, storytelling estadístico, informe APA + resumen ejecutivo y defensa en formato pitch (15 min).</li>
+          </ul>
+          <span class="module-badge-earned"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>Insignia: Estratega de Datos Multivariantes</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- INSIGNIAS -->
+<section id="insignias" class="section-soft">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-eyebrow">Credenciales</span>
+      <h2>Certificado de Competencias Digitales (tecnología blockchain)</h2>
+      <p>Al terminar el diplomado obtendrás un Certificado de competencias digitales: insignia digital verificable en LinkedIn mediante el sistema blockchain del IEFPI. El 96% de los empleadores dice que las credenciales digitales fortalecen una candidatura.</p>
+    </div>
+    <div class="badge-grid reveal">
+      <div class="badge-card"><div class="badge-medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div><h4>Pensador Multivariante</h4><p>Domina los fundamentos y el flujo de trabajo con IA.</p></div>
+      <div class="badge-card"><div class="badge-medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div><h4>Modelador Predictivo</h4><p>Construye regresión múltiple, logística y GLM con IA.</p></div>
+      <div class="badge-card"><div class="badge-medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div><h4>Explorador de Patrones</h4><p>Aplica PCA, factorial y clustering para hallar estructuras latentes.</p></div>
+      <div class="badge-card"><div class="badge-medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div><h4>Analista de Efectos Complejos</h4><p>Ejecuta MANOVA, mediación y moderación con IA.</p></div>
+      <div class="badge-card"><div class="badge-medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div><h4>Arquitecto de Modelos Estructurales</h4><p>Diseña y valida CFA y SEM completos con IA.</p></div>
+      <div class="badge-card"><div class="badge-medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div><h4>Estratega de Datos Multivariantes</h4><p>Integra todo en un proyecto final con storytelling estadístico.</p></div>
+    </div>
+    
+  </div>
+</section>
+<!-- DOCENTES -->
+<section id="docentes">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-eyebrow">Quién te acompaña</span>
+      <h2>Claustro docente</h2>
+      <p>Especialistas con trayectoria verificable en estadística aplicada, ciencia de datos y educación superior.</p>
+    </div>
+    <div class="grid grid-3 reveal">
+      <div class="card">
+        <div class="faculty-card">
+          <div class="faculty-avatar">EL</div>
+          <div>
+            <h3 style="font-size:1.1rem;">Mtra. Estefanía Llanillo Luján</h3>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">Maestra en Análisis y Visualización de Datos Masivos (Big Data), UNIR México (2023). Especialista en estadística aplicada, ETL, análisis inferencial y de supervivencia, y visualización para toma de decisiones.</p>
+            <div class="chip-list">
+              <span class="chip">Power BI</span><span class="chip">R Studio</span><span class="chip">Python</span><span class="chip">SPSS</span><span class="chip">Análisis de supervivencia</span><span class="chip">Docencia universitaria</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="faculty-card">
+          <div class="faculty-avatar">JF</div>
+          <div>
+            <h3 style="font-size:1.1rem;">Mtro. José Luis Flores Compadre</h3>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">+16 años de docencia en UNAM, Anáhuac, Universidad de Londres y UVM. Psicólogo (UNAM), MBA (UNIR) y certificado en Ciencia de Datos (MIU City University Miami). Director General del IEFPI y creador del sistema SEPA® y el modelo Avance-Me®.</p>
+            <div class="chip-list">
+              <span class="chip">Dirección académica</span><span class="chip">SEPA®</span><span class="chip">Avance-Me®</span><span class="chip">Ciencia de datos</span><span class="chip">Neurociencias</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="faculty-card">
+          <div class="faculty-avatar">MG</div>
+          <div>
+            <h3 style="font-size:1.1rem;">Mtro. Mario Humberto González Sauri</h3>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">Experto en modelación cuantitativa, econometría y ciencia de datos en instituciones de prestigio en Europa y México. Especialista en análisis multivariable, modelos de regresión e inferencia causal, integrando la modelación cuantitativa con IA generativa para diseñar flujos de trabajo analíticos y reproducibles.</p>
+            <div class="chip-list">
+              <span class="chip">Econometría</span><span class="chip">Inferencia causal</span><span class="chip">Análisis multivariable</span><span class="chip">Modelos de regresión</span><span class="chip">IA generativa</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OBJECIONES -->
+<section id="objeciones" class="section-soft">
+  <div class="container container-narrow">
+    <div class="section-header center reveal">
+      <span class="section-eyebrow">Antes de decidir</span>
+      <h2>Las dudas que probablemente tienes</h2>
+      <p>Las objeciones más comunes, respondidas con evidencia.</p>
+    </div>
+    <ul class="obj-list reveal">
+      <li class="obj-item">
+        <div class="obj-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>«¿La IA puede ejecutar SEM, CFA o mediación de forma confiable?»</div>
+        <div class="obj-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Sí. Con prompts avanzados alcanza un 92.5% de precisión (JMIR 2025). El diplomado enseña exactamente cómo formular esos prompts y cómo validar cada resultado.</span></div>
+      </li>
+      <li class="obj-item">
+        <div class="obj-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>«Los revisores de mi revista no aceptarán análisis hechos con IA.»</div>
+        <div class="obj-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>La IA genera código R/Python ejecutable que produce los mismos resultados que el software tradicional. Lo que se reporta son los resultados, no la herramienta — y son completamente auditables.</span></div>
+      </li>
+      <li class="obj-item">
+        <div class="obj-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>«¿No es mejor aprender R o Python directamente?»</div>
+        <div class="obj-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Si tienes 6–12 meses para aprender a programar, sí. Si necesitas resultados en semanas, la IA es el camino — y aquí generas código que puedes auditar y reutilizar.</span></div>
+      </li>
+      <li class="obj-item">
+        <div class="obj-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>«¿Es muy caro?»</div>
+        <div class="obj-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>$9,999–$13,499 MXN es menos que una licencia de Mplus ($595 USD), menos que una sola consultoría estadística ($500–$3,000 USD), y 4–8x más barato que diplomados comparables de UNAM, ITAM o PUC Chile.</span></div>
+      </li>
+      <li class="obj-item">
+        <div class="obj-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>«La estadística siempre fue mi punto débil / no tengo tiempo.»</div>
+        <div class="obj-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>El formato síncrono con tutor personal e IA como herramienta reduce justamente esa barrera. Las clases se graban y el modelo de aula invertida está diseñado para profesionales con poco tiempo.</span></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- GARANTÍA Y BONOS -->
+<section id="garantia">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-eyebrow">Reduce tu riesgo</span>
+      <h2>Continuidad, soporte y razones para actuar ahora</h2>
+    </div>
+    <div class="container-narrow reveal" style="margin:0 auto 28px;">
+      <div class="guarantee-box">
+        <div class="guarantee-seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+        <div>
+          <h3 style="margin-bottom:8px;">Soporte que te respalda durante las 18 semanas</h3>
+          <p style="color:var(--text-muted); font-size:0.95rem;">Tutor personal asignado, clases grabadas disponibles, foros de discusión por módulo con retroalimentación del instructor, datasets sectoriales para práctica y acceso a la comunidad de egresados IEFPI.</p>
+        </div>
+      </div>
+    </div>
+    <div class="grid grid-3 reveal">
+      <div class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div><h3>Continuidad formativa</h3><p>Extensión natural del Diplomado 021-25: un pathway completo de estadística básica → intermedia → multivariante avanzada.</p></div>
+      <div class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></div><h3>Competencia transferible</h3><p>El prompt engineering estadístico aplica a cualquier herramienta de IA presente y futura — no se ata a un software que pueda descontinuarse.</p></div>
+      <div class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><h3>Ventana de 12–18 meses</h3><p>Cuando las universidades de prestigio integren IA en sus diplomados de estadística, esta ventaja de pionero se reducirá. El momento es ahora.</p></div>
+    </div>
+    
+  </div>
+</section>
+<!-- INVERSIÓN · HOT SALE -->
+<section id="inversion" class="section-soft">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-eyebrow">Promoción Hot Sale</span>
+      <h2>Plan All Access, al mejor precio del año</h2>
+      <p>Acceso completo al diplomado — 144 horas, 6 módulos, 6 insignias y Certificado de Competencias Digitales — con tres formas de pago. Solo por tiempo limitado.</p>
+    </div>
+    <div class="reveal">
+      <div class="price-card featured hotsale">
+        <span class="price-ribbon">All Access</span>
+        <span class="hotsale-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>Hot Sale 2026</span>
+        <h3>Diplomado completo · 1 solo plan</h3>
+        <p class="price-sub">Precio regular <span style="text-decoration:line-through;">$13,499 MXN</span> — elige la opción que mejor te acomode:</p>
+        <ul class="pay-options">
+          <li class="pay-option best">
+            <span class="po-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="po-body">
+              <span class="po-price">$9,499 MXN</span>
+              <span class="po-desc">Pago de contado</span>
+            </span>
+            <span class="po-flag">Mejor precio</span>
+          </li>
+          <li class="pay-option">
+            <span class="po-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="po-body">
+              <span class="po-price">$10,499 MXN</span>
+              <span class="po-desc">3 o 6 meses sin intereses</span>
+            </span>
+          </li>
+          <li class="pay-option">
+            <span class="po-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="po-body">
+              <span class="po-price">$999 + 4 × $2,550 MXN</span>
+              <span class="po-desc">Inscripción de $999 y cuatro mensualidades de $2,550</span>
+            </span>
+          </li>
+        </ul>
+        <a class="btn btn-primary" style="width:100%;" href="https://wa.me/525531198355" target="_blank" rel="noopener">
+          Aprovechar la promoción Hot Sale
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:32px;">
+      <p style="text-align:center; font-size:0.85rem; color:var(--text-muted); margin-top:16px; max-width:760px; margin-left:auto; margin-right:auto;">Contexto: el costo del diplomado es inferior a una sola licencia de Mplus ($595+ USD), equivale a una consultoría estadística externa ($500–$3,000 USD) y es 4–8x más económico que diplomados comparables de UNAM ($17,000–$52,000 MXN), PUC Chile ($27,000–$36,000 MXN) o Tec de Monterrey ($50,000–$100,000+ MXN).</p>
+    </div>
+  </div>
+</section>
+
+<!-- FECHAS Y HORARIOS -->
+<section>
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-eyebrow">Calendario</span>
+      <h2>Fechas, horario y equivalencias por país</h2>
+    </div>
+    <div class="grid grid-2 reveal">
+      <div class="card">
+        <h3 style="margin-bottom:14px;">Detalles del programa</h3>
+        <ul class="module-weeks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><strong>Inicio:</strong> 13 de junio de 2026.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><strong>Cierre:</strong> 17 de octubre de 2026 (18 sesiones sabatinas consecutivas).</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><strong>Horario:</strong> sábados 9:00–12:00 h (CDMX, UTC-6).</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><strong>Modalidad:</strong> 100% en línea síncrono vía Zoom, con sesiones grabadas.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:14px;">Equivalencias horarias</h3>
+        <ul class="module-weeks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Colombia / Perú / Ecuador: 10:00–13:00</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Bolivia: 11:00–14:00</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Argentina / Chile: 12:00–15:00</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>EE.UU. (hora del Este): 10:00–13:00</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>España (CET): 16:00–19:00</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- CTA FINAL -->
+<section>
+  <div class="container">
+    <div class="cta-band reveal">
+      <h2>Sé parte de la primera generación 2026</h2>
+      <p>Domina las técnicas estadísticas más demandadas del mercado — desde regresión logística hasta ecuaciones estructurales — usando solo tu computadora, una herramienta de IA y tu criterio profesional. Sin código. Sin licencias. Sin límites.</p>
+      <a class="btn btn-navy" href="https://wa.me/525531198355" target="_blank" rel="noopener">
+        Inscribirme al Diplomado 004-26
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="data:image/jpeg;base64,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" alt="Logotipo del IEFPI">
+          <div class="footer-brand-text">
+            <strong>IEFPI</strong>
+            <span>Instituto en Educación y Formación Profesional Integral</span>
+          </div>
+        </div>
+        <p class="footer-tagline">«Transformamos lo complejo en comprensible y el aprendizaje en tu pasión.»</p>
+        <p style="color: var(--text-muted-on-navy); font-size: 0.85rem; margin-top: 12px; line-height: 1.6;">
+          Diplomado 004-26 · 1ª Generación 2026 · Modelamiento y Estadística Multivariante con IA Generativa.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Enlaces oficiales</h4>
+        <ul>
+          <li><a href="https://iefpi.com.mx/diplomado-modelamiento-estadistico-multivar-con-ia" target="_blank" rel="noopener">Página del diplomado</a></li>
+          <li><a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">iefpi.com.mx</a></li>
+          <li><a href="https://www.iefpi.com.mx/academia-estadistica" target="_blank" rel="noopener">Academia de Estadística</a></li>
+          <li><a href="https://www.iefpi.com.mx/equipo" target="_blank" rel="noopener">Quiénes somos</a></li>
+          <li><a href="https://www.iefpi.com.mx/contacto" target="_blank" rel="noopener">Contacto</a></li>
+          <li><a href="https://www.iefpi.com.mx/aviso-legal" target="_blank" rel="noopener">Aviso legal</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="https://wa.me/525531198355" target="_blank" rel="noopener">WhatsApp: 55 3119 8355</a></li>
+          <li><a href="tel:+525590392815">Oficina: 55 90 39 28 15</a></li>
+          <li><a href="tel:+525590392820">Oficina: 55 90 39 28 20</a></li>
+          <li><a href="mailto:ofertaeducativa@grupo-avance.com.mx">ofertaeducativa@grupo-avance.com.mx</a></li>
+          <li><a href="mailto:atencionempresarial@iefpi.com.mx">atencionempresarial@iefpi.com.mx</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 <strong>Instituto en Educación y Formación Profesional Integral</strong> (IEFPI).<br>Guía interactiva elaborada para la plática informativa del Diplomado 004-26.</p>
+      <p><a href="https://iefpi.com.mx/diplomado-modelamiento-estadistico-multivar-con-ia" target="_blank" rel="noopener">iefpi.com.mx/diplomado-modelamiento-estadistico-multivar-con-ia</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+  var menuToggle = document.getElementById('menuToggle');
+  var mobileMenu = document.getElementById('mobileMenu');
+  var menuIconOpen = document.getElementById('menuIconOpen');
+  var menuIconClose = document.getElementById('menuIconClose');
+
+  function setMenuState(isOpen) {
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+    mobileMenu.classList.toggle('open', isOpen);
+    menuIconOpen.style.display = isOpen ? 'none' : 'block';
+    menuIconClose.style.display = isOpen ? 'block' : 'none';
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+  menuToggle.addEventListener('click', function() {
+    setMenuState(menuToggle.getAttribute('aria-expanded') !== 'true');
+  });
+  mobileMenu.querySelectorAll('a').forEach(function(link) {
+    link.addEventListener('click', function() { setMenuState(false); });
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+      setMenuState(false); menuToggle.focus();
+    }
+  });
+
+  // Module accordion
+  document.querySelectorAll('.module-toggle').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      btn.setAttribute('aria-expanded', String(!expanded));
+      if (expanded) { panel.setAttribute('hidden', ''); } else { panel.removeAttribute('hidden'); }
+    });
+  });
+
+  // Tabs
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function activateTab(tab) {
+    tabs.forEach(function(t) {
+      t.setAttribute('aria-selected', 'false');
+      t.setAttribute('tabindex', '-1');
+      document.getElementById(t.getAttribute('aria-controls')).setAttribute('hidden', '');
+    });
+    tab.setAttribute('aria-selected', 'true');
+    tab.setAttribute('tabindex', '0');
+    document.getElementById(tab.getAttribute('aria-controls')).removeAttribute('hidden');
+  }
+  tabs.forEach(function(tab, idx) {
+    tab.addEventListener('click', function() { activateTab(tab); });
+    tab.addEventListener('keydown', function(e) {
+      var n;
+      if (e.key === 'ArrowRight') { n = (idx + 1) % tabs.length; tabs[n].focus(); activateTab(tabs[n]); e.preventDefault(); }
+      else if (e.key === 'ArrowLeft') { n = (idx - 1 + tabs.length) % tabs.length; tabs[n].focus(); activateTab(tabs[n]); e.preventDefault(); }
+      else if (e.key === 'Home') { tabs[0].focus(); activateTab(tabs[0]); e.preventDefault(); }
+      else if (e.key === 'End') { tabs[tabs.length-1].focus(); activateTab(tabs[tabs.length-1]); e.preventDefault(); }
+    });
+  });
+
+  // Scroll progress
+  var progress = document.getElementById('scrollProgress');
+  function updateProgress() {
+    var doc = document.documentElement;
+    var scrolled = doc.scrollTop || document.body.scrollTop;
+    var max = (doc.scrollHeight || document.body.scrollHeight) - doc.clientHeight;
+    progress.style.width = (max > 0 ? (scrolled / max) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // Reveal on scroll
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) {
+    document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('in'); });
+  } else if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); observer.unobserve(entry.target); }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
